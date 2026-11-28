@@ -34,7 +34,15 @@ cmake --build build
 ```
 ## 3. Tests
 
-Tests currently covers checksum computation, valid frame, wrong checksum and invalid length + parser recovery. 
+Tests currently cover:
+- Checksum computation.
+- Valid frame.
+- Wrong checksum.
+- Invalid length + parser recovery.
+- Heartbeat (valid and wrong checksum).
+- Two consecutive frames.
+- Split frame.
+- Noise.
 
 ```bash
 ctest --test-dir build --output-on-failure
@@ -58,14 +66,14 @@ See the [protocol specification](docs/protocol.md) for the parser state machine 
 
 ## 6. Current status & next steps
 
-**Working (Nov 27, 2026)**
+**Working (Nov 28, 2026)**
 - Test program compiles and runs properly.
 - Protocol and state machine are documented.
 - FrameParser class to read binary protocol frames `0xAA | LEN | payload | CHK` implemented as a state machine with tests.
 - CI with GitHub Actions: builds and runs all tests on every push.
+- Stage 1 complete (v0.1.0): frame parser with unit tests and CI.
 
 **Future steps**
-- Add test for heartbeat, noise, two consecutive frames and split frame. 
 - Implement a circular buffer.
 - Thread-safe queue between two threads (producer/consumer).
 - Latency measurement.
