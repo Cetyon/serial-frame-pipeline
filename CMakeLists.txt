@@ -23,3 +23,7 @@ add_test(NAME checksum_basic COMMAND test_checksum)
 add_executable(test_frame_parser test/test_frame_parser.cpp)
 target_link_libraries(test_frame_parser PRIVATE sfp_utils sfp_warnings)
 add_test(NAME frame_parser_basic COMMAND test_frame_parser)
+
+add_executable(test_ringbuffer test/test_ringbuffer.cpp)
+target_link_libraries(test_ringbuffer PRIVATE sfp_utils sfp_warnings)
+add_test(NAME ring_buffer_basic COMMAND test_ringbuffer)
