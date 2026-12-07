@@ -23,7 +23,7 @@ jobs:
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{matrix.config.build_type}} -DSFP_ENABLE_ASAN=${{matrix.config.asan}}
       
       - name: Build
-        run: cmake --build build
+        run: cmake --build build --verbose
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
