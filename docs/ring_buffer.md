@@ -9,13 +9,15 @@ This buffer stores bytes until the parser processes them. It decouples producer 
 
 - **Capacity**: fixed at compile time, as a template `<T, N>` with `std::array`. This avoids dynamic memory allocation. 
 
-- **N must be power of two**: N must be a power of two so that index wraparound stays aligned with buffer wraparound (N divides $2^{64}$). It will be checked using `static_assert` (excluding `N==0`). 
+- **N must be power of two**: N must be a power of two so that index wraparound stays aligned with buffer wraparound (N divides $2^{64}$). It is checked with `static_assert` (excluding `N==0`). 
 
 - **Full and empty**: Only increasing indexes, `size = head - tail`, using `std::size_t`. In the future head will be managed by a producer and tail by a consumer. This approach also allows using N elements instead of the N-1 allowed by the one always empty index. 
 
 - **Full policy**: `push` returns `false` and the overflow counter increases. Overwriting is avoided because in the future older bytes will be needed for resyncing.
 
 - **`pop` when empty**: returns `std::nullopt`.
+
+- **Header-only**: It is a class template and the compiler needs to see the whole implementation in the translation unit that is using it. 
 
 ## API
 
@@ -36,7 +38,7 @@ This buffer stores bytes until the parser processes them. It decouples producer 
 - `0 ≤ head - tail ≤ N`
 - FIFO
 
-This will be checked using tests.
+These are verified by the unit tests.
 
 ## Thread safety
 
